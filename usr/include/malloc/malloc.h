@@ -3,7 +3,11 @@
 typedef struct _malloc_zone_t {
     void *reserved[2];
     size_t (*size)(struct _malloc_zone_t *, const void *);
+#if defined(__arm64__) || defined(__aarch64__)
+    void *unused[22];
+#else
     void *unused[15];
+#endif
 } malloc_zone_t;
 #ifdef __cplusplus
 extern "C" {

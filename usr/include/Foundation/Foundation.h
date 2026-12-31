@@ -8,7 +8,12 @@
 #include <dispatch/dispatch.h>
 #include <AvailabilityMacros.h>
 #include <limits.h>
+#if defined(__arm64__) || defined(__aarch64__)
+#include <stdbool.h>
+typedef bool BOOL;
+#else
 typedef signed char BOOL;
+#endif
 typedef long NSInteger;
 typedef unsigned long NSUInteger;
 typedef double NSTimeInterval;

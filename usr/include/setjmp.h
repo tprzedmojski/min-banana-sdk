@@ -1,6 +1,11 @@
 #pragma once
+#if defined(__arm64__) || defined(__aarch64__)
+typedef int jmp_buf[48];
+typedef int sigjmp_buf[49];
+#else
 typedef int jmp_buf[37];
 typedef int sigjmp_buf[38];
+#endif
 #ifdef __cplusplus
 extern "C" {
 #endif

@@ -1,0 +1,6 @@
+___clear_cache
+_sys_icache_invalidate
+_vm_allocate
+_vm_deallocate
+_vm_protect
+_vm_remap

@@ -1,10 +1,10 @@
 --- !tapi-tbd-v3
-archs: [ x86_64 ]
+archs: [ x86_64, arm64 ]
 platform: macosx
 install-name: /usr/lib/libobjc.A.dylib
 current-version: 228
 exports:
-  - archs: [ x86_64 ]
+  - archs: [ x86_64, arm64 ]
     objc-classes: [ NSObject ]
     symbols: [
       '___objc_personality_v0',
@@ -20,10 +20,14 @@ exports:
       '_objc_exception_throw',
       '_objc_msgSend',
       '_objc_msgSendSuper2',
-      '_objc_msgSend_stret',
       '_objc_release',
       '_objc_retain',
       '_objc_retainAutoreleasedReturnValue',
       '_objc_storeStrong'
     ]
+  - archs: [ x86_64 ]
+    symbols: [ '_objc_msgSend_stret' ]
+  - archs: [ arm64 ]
+    symbols: [ '_objc_alloc', '_objc_alloc_init', '_objc_opt_new',
+               '_objc_retainAutoreleaseReturnValue', '_objc_opt_class', '_objc_opt_isKindOfClass', '_objc_opt_respondsToSelector' ]
 ...

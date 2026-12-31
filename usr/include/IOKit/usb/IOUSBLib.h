@@ -4,11 +4,17 @@ typedef void (*IOAsyncCallback1)(void *, IOReturn, void *);
 typedef struct {
     UInt16 bInterfaceClass, bInterfaceSubClass, bInterfaceProtocol, bAlternateSetting;
 } IOUSBFindInterfaceRequest;
+#if defined(__arm64__) || defined(__aarch64__)
+#pragma pack(push, 1)
+#endif
 typedef struct {
     UInt8 bLength, bDescriptorType;
     UInt16 wTotalLength;
     UInt8 bNumInterfaces, bConfigurationValue, iConfiguration, bmAttributes, MaxPower;
 } IOUSBConfigurationDescriptor, *IOUSBConfigurationDescriptorPtr;
+#if defined(__arm64__) || defined(__aarch64__)
+#pragma pack(pop)
+#endif
 // Retain the ABI slots of operations outside this subset.
 typedef struct IOUSBDeviceStruct {
     void *reserved0[1];
@@ -29,6 +35,9 @@ typedef struct IOUSBDeviceStruct {
     IOReturn (*SetConfiguration)(void *, UInt8);
     void *reserved24[4];
     IOReturn (*CreateInterfaceIterator)(void *, IOUSBFindInterfaceRequest *, io_iterator_t *);
+#if defined(__arm64__) || defined(__aarch64__)
+    void *reserved29[22];
+#endif
 } IOUSBDeviceInterface;
 typedef struct IOUSBInterfaceStruct {
     void *reserved0[1];
@@ -49,6 +58,9 @@ typedef struct IOUSBInterfaceStruct {
     IOReturn (*ReadPipeAsync)(void *, UInt8, void *, UInt32, IOAsyncCallback1, void *);
     IOReturn (*WritePipeAsync)(void *, UInt8, void *, UInt32, IOAsyncCallback1, void *);
     void *reserved35[2];
+#if defined(__arm64__) || defined(__aarch64__)
+    void *reserved37[40];
+#endif
 } IOUSBInterfaceInterface;
 #define kIOUSBFindInterfaceDontCare 65535
 #define kUSBIn 1

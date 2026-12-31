@@ -1,6 +1,9 @@
 // Take addresses so Clang supplies the Darwin names, including suffixes.
 // These references also exercise non-lazy binding when the program starts.
 #include <stdio.h>
+#include <setjmp.h>
+#include <fenv.h>
+#include <sys/stat.h>
 #include <stdlib.h>
 #include <string.h>
 #include <unistd.h>
@@ -68,5 +71,12 @@ int main(void)
     if (contains(".", "system.o") != 1) return 3;
     if (lookup("::1", address) || strcmp(address, "::1")) return 4;
     if (magnitude(25, 0) != 5) return 5;
+    struct stat info;
+    if (stat("system.o", &info) || info.st_size <= 0) return 6;
+    int rounding = fegetround();
+    if (fesetround(FE_DOWNWARD) || fegetround() != FE_DOWNWARD) return 7;
+    if (fesetround(rounding)) return 8;
+    jmp_buf env;
+    if (setjmp(env) == 0) longjmp(env, 1);
     return puts("banana") < 0;
 }

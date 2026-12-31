@@ -1,4 +1,5 @@
 #pragma once
+#include <sys/cdefs.h>
 #define MNT_LOCAL 0x1000
 #define MNT_RDONLY 1
 struct statfs {
@@ -10,8 +11,8 @@ struct statfs {
 #ifdef __cplusplus
 extern "C" {
 #endif
-int fstatfs(int, struct statfs *) __asm("_fstatfs$INODE64");
-int statfs(const char *, struct statfs *) __asm("_statfs$INODE64");
+int fstatfs(int, struct statfs *) __BANANA_INTEL_ALIAS("_fstatfs$INODE64");
+int statfs(const char *, struct statfs *) __BANANA_INTEL_ALIAS("_statfs$INODE64");
 #ifdef __cplusplus
 }
 #endif

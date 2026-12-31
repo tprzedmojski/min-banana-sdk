@@ -1,7 +1,7 @@
 set -eu
 cd tinycc-*
 if [ "$1" = build ]; then
-    ./configure --cc="$CC" --cpu=x86_64 \
+    ./configure --cc="$CC" --cpu="$BANANA_ARCH" \
         --sysincludepaths="{B}/include:$SDK/usr/lib/tinycc/include:$SDK/usr/include" \
         --libpaths="{B}:$SDK/usr/lib"
     make -j"$JOBS" tcc libtcc1.a

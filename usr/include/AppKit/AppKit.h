@@ -279,7 +279,7 @@ void NSRectFill(NSRect);
 #ifdef __cplusplus
 }
 #endif
-// Only the x86_64 superclass footprint is public here. It sets the offsets
+// Only the superclass footprint is public here. It sets the offsets
 // recorded in Objective-C metadata for subclasses built against these headers.
 @interface NSResponder : NSObject { @private unsigned char _bananaNSResponder[8]; }
 - (void)setNextResponder:(NSResponder *)responder;

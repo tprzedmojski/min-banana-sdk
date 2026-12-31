@@ -1,5 +1,7 @@
 #pragma once
 #include <mach/mach_time.h>
+#include <mach/boolean.h>
+#include <mach/vm_param.h>
 typedef unsigned mach_port_t, mach_port_name_t;
 typedef unsigned mach_msg_bits_t, mach_msg_size_t, mach_msg_timeout_t;
 typedef int mach_msg_id_t, mach_msg_option_t, mach_msg_return_t;
@@ -23,6 +25,11 @@ extern "C" {
 extern mach_port_t mach_task_self_;
 #define mach_task_self() mach_task_self_
 mach_port_t mach_thread_self(void);
+kern_return_t vm_allocate(mach_port_t, vm_address_t *, vm_size_t, int);
+kern_return_t vm_deallocate(mach_port_t, vm_address_t, vm_size_t);
+kern_return_t vm_protect(mach_port_t, vm_address_t, vm_size_t, boolean_t, vm_prot_t);
+kern_return_t vm_remap(mach_port_t, vm_address_t *, vm_size_t, vm_address_t, int,
+                       mach_port_t, vm_address_t, boolean_t, vm_prot_t *, vm_prot_t *, vm_inherit_t);
 kern_return_t mach_port_deallocate(mach_port_t, mach_port_name_t);
 mach_msg_return_t mach_msg(mach_msg_header_t *, mach_msg_option_t, mach_msg_size_t,
                            mach_msg_size_t, mach_port_name_t, mach_msg_timeout_t, mach_port_name_t);

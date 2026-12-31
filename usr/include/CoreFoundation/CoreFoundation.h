@@ -269,6 +269,7 @@ CFMutableStringRef CFStringCreateMutable(CFAllocatorRef, CFIndex);
 CFStringRef CFStringCreateWithFormat(CFAllocatorRef, CFDictionaryRef, CFStringRef, ...);
 CFStringEncoding CFStringGetSystemEncoding(void);
 CFURLRef CFURLCreateFromFileSystemRepresentation(CFAllocatorRef, const UInt8 *, CFIndex, Boolean);
+CFURLRef CFURLCreateWithBytes(CFAllocatorRef, const UInt8 *, CFIndex, CFStringEncoding, CFURLRef);
 CFURLRef CFURLCreateWithString(CFAllocatorRef, CFStringRef, CFURLRef);
 void CFWriteStreamClose(CFWriteStreamRef);
 CFWriteStreamRef CFWriteStreamCreateWithFile(CFAllocatorRef, CFURLRef);

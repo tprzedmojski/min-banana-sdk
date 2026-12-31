@@ -24,7 +24,7 @@ typedef UnsignedWide Nanoseconds;
 #define kDurationImmediate 0
 #define memFullErr -108
 #define paramErr -50
-typedef unsigned boolean_t;
+#include <mach/boolean.h>
 #define kNilOptions 0
 #ifndef nil
 #ifdef __cplusplus

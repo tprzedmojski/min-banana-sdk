@@ -13,14 +13,14 @@ if [ "$1" = build ]; then
         --disable-joystick --disable-haptic --disable-hidapi --disable-power --disable-audio \
         --disable-locale --disable-sensor --disable-file --disable-filesystem --disable-video-opengl
     (cd SDL2_image-2.8.4
-        ./configure --build=x86_64-apple-darwin18 --disable-shared --prefix="$prefix" \
+        ./configure --build="$BUILD" --disable-shared --prefix="$prefix" \
             --disable-imageio --disable-jpg-shared --disable-png-shared --disable-tif \
             --disable-webp --disable-avif --disable-jxl --disable-stb-image
         make -j"$JOBS" libSDL2_image.la
         cp .libs/libSDL2_image.a "$prefix/lib"
         cp include/SDL_image.h "$prefix/include/SDL2/")
     (cd SDL2_ttf-2.22.0
-        ./configure --build=x86_64-apple-darwin18 --disable-shared --prefix="$prefix" --disable-harfbuzz
+        ./configure --build="$BUILD" --disable-shared --prefix="$prefix" --disable-harfbuzz
         make -j"$JOBS" libSDL2_ttf.la
         cp .libs/libSDL2_ttf.a "$prefix/lib"
         cp SDL_ttf.h "$prefix/include/SDL2/")

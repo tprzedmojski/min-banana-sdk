@@ -7,15 +7,12 @@ That's one of the tests.
 
 ## Try it
 
-Run these commands from the root of the repository on a Mac. On Apple
-silicon you'll need Rosetta 2.
-
-We used Clang and ld64 from the Xcode 10.1 toolchain. Point `CLANG` at
-the actual compiler in that toolchain. Newer compilers sometimes ask for
-symbols we don't provide yet.
+Run these commands from the root of the repository. On Apple silicon we used
+the Clang that comes with the Command Line Tools.
 
 ```sh
-export CLANG=/path/to/toolchain/usr/bin/clang
+export ARCH=arm64
+export CLANG="$(xcrun -f clang)"
 export WORK="$(mktemp -d)"
 export CACHE="$HOME/.cache/min-banana-sdk"
 
@@ -30,6 +27,9 @@ The second compiler is still there if you want to play with it.
 ```sh
 "$WORK"/tinycc/tinycc-*/stage2 -v
 ```
+
+For Intel, set `ARCH=x86_64` and point `CLANG` at the compiler from the Xcode
+10.1 toolchain. Use a fresh `WORK` when switching architectures.
 
 ## What else works?
 
@@ -60,7 +60,9 @@ and use e.g. `sh tests/run.sh --run-only tinycc`.
 
 ## I changed a header. Do I have to build Python?
 
-No. Try these two first. They work offline.
+No. Try these two first. They work offline. If your compiler doesn't ship
+libc++ headers, point `CXX_HEADERS` at them. On Apple silicon we used
+`export CXX_HEADERS="$(brew --prefix llvm)/include/c++/v1"` with Homebrew LLVM.
 
 ```sh
 python3 tests/portable.py --headers "$CLANG"
@@ -72,8 +74,9 @@ on its own. It needs Python 3.9 or newer. To add a test, put a small C,
 C++, Objective-C or Objective-C++ file here. You don't even need a `main`.
 
 The second builds and runs small programs in C, C++ and Objective-C.
-If you happen to have Apple's Mojave SDK, you can also check whether
-both SDKs produce byte-for-byte identical executables.
+For Intel, you can compare the binaries byte for byte with Apple's Mojave SDK.
+Use the revision with libSystem 1252.250.1. Other revisions leave a different
+version number in the executable.
 
 ```sh
 sh tests/link.sh "$CLANG" /path/to/MacOSX10.14.sdk

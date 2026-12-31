@@ -1,4 +1,5 @@
 #pragma once
+#include <sys/cdefs.h>
 #include <sys/types.h>
 typedef struct _dir_stream DIR;
 struct dirent {
@@ -10,13 +11,13 @@ struct dirent {
 #ifdef __cplusplus
 extern "C" {
 #endif
-DIR *opendir(const char *) __asm("_opendir$INODE64");
-struct dirent *readdir(DIR *) __asm("_readdir$INODE64");
+DIR *opendir(const char *) __BANANA_INTEL_ALIAS("_opendir$INODE64");
+struct dirent *readdir(DIR *) __BANANA_INTEL_ALIAS("_readdir$INODE64");
 int closedir(DIR *) __asm("_closedir");
 int dirfd(DIR *);
-void rewinddir(DIR *) __asm("_rewinddir$INODE64");
-long telldir(DIR *) __asm("_telldir$INODE64");
-void seekdir(DIR *, long) __asm("_seekdir$INODE64");
+void rewinddir(DIR *) __BANANA_INTEL_ALIAS("_rewinddir$INODE64");
+long telldir(DIR *) __BANANA_INTEL_ALIAS("_telldir$INODE64");
+void seekdir(DIR *, long) __BANANA_INTEL_ALIAS("_seekdir$INODE64");
 #ifdef __cplusplus
 }
 #endif

@@ -1,10 +1,10 @@
 --- !tapi-tbd-v3
-archs: [ x86_64 ]
+archs: [ x86_64, arm64 ]
 platform: macosx
 install-name: /usr/lib/libSystem.B.dylib
 current-version: 1252.250.1
 exports:
-  - archs: [ x86_64 ]
+  - archs: [ x86_64, arm64 ]
     symbols: [
       '__DefaultRuneLocale',
       '__Exit',
@@ -235,9 +235,7 @@ exports:
       '_fseeko',
       '_fsetpos',
       '_fstat',
-      '_fstat$INODE64',
       '_fstatfs',
-      '_fstatfs$INODE64',
       '_fsync',
       '_ftell',
       '_ftello',
@@ -291,7 +289,6 @@ exports:
       '_getwc',
       '_getwchar',
       '_glob',
-      '_glob$INODE64',
       '_globfree',
       '_gmtime',
       '_gmtime_r',
@@ -373,7 +370,6 @@ exports:
       '_lroundl',
       '_lseek',
       '_lstat',
-      '_lstat$INODE64',
       '_mach_absolute_time',
       '_mach_timebase_info',
       '_malloc',
@@ -427,7 +423,6 @@ exports:
       '_nl_langinfo',
       '_open',
       '_opendir',
-      '_opendir$INODE64',
       '_openlog',
       '_openpty',
       '_pclose',
@@ -507,7 +502,6 @@ exports:
       '_random',
       '_read',
       '_readdir',
-      '_readdir$INODE64',
       '_readlink',
       '_readv',
       '_realloc',
@@ -588,9 +582,7 @@ exports:
       '_sscanf',
       '_sscanf_l',
       '_stat',
-      '_stat$INODE64',
       '_statfs',
-      '_statfs$INODE64',
       '_stpcpy',
       '_stpncpy',
       '_strcasecmp',
@@ -744,5 +736,25 @@ exports:
       '_writev',
       '_wscanf',
       'dyld_stub_binder'
+    ]
+  - archs: [ x86_64 ]
+    symbols: [
+      '_fstat$INODE64',
+      '_fstatfs$INODE64',
+      '_glob$INODE64',
+      '_lstat$INODE64',
+      '_opendir$INODE64',
+      '_readdir$INODE64',
+      '_stat$INODE64',
+      '_statfs$INODE64'
+    ]
+  - archs: [ arm64 ]
+    symbols: [
+      '___clear_cache',
+      '_sys_icache_invalidate',
+      '_vm_allocate',
+      '_vm_deallocate',
+      '_vm_protect',
+      '_vm_remap'
     ]
 ...

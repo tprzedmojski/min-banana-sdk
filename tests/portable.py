@@ -22,11 +22,17 @@ LANGUAGES = {
 }
 
 
+ARCH = os.environ.get("ARCH", "x86_64")
+if ARCH not in ("x86_64", "arm64"):
+    raise SystemExit(f"Unsupported ARCH: {ARCH}")
+ARM = ARCH == "arm64"
+
+
 def imports(obj):
     """Read external undefined names from a freshly built thin Mach-O object."""
     magic, cpu, _, kind, count = struct.unpack_from("<5I", obj)
-    if (magic, cpu, kind) != (0xfeedfacf, 0x01000007, 1):
-        raise ValueError("expected an x86_64 Mach-O object")
+    if (magic, cpu, kind) != (0xfeedfacf, 0x0100000c if ARM else 0x01000007, 1):
+        raise ValueError(f"expected a {ARCH} Mach-O object")
     offset = 32
     for _ in range(count):
         command, size = struct.unpack_from("<II", obj, offset)
@@ -50,7 +56,7 @@ def consumers():
     if not examples or not abi["expected"]:
         raise SystemExit("missing standalone test cases")
     lines = [f"#include <{header}>" for header in abi["headers"]]
-    for expr, value in abi["expected"].items():
+    for expr, value in (abi["expected"] | abi[ARCH]).items():
         lines.append(f'static_assert(({expr}) == {value}, {json.dumps(expr)});')
     examples["abi.mm"] = "\n".join(lines) + "\n"
     return examples
@@ -92,23 +98,33 @@ def check(compiler, work, sdk, individual, extra):
     env = {k: v for k, v in os.environ.items() if k not in {
         "SDKROOT", "CPATH", "C_INCLUDE_PATH", "CPLUS_INCLUDE_PATH",
         "OBJC_INCLUDE_PATH", "OBJCPLUS_INCLUDE_PATH", "MACOSX_DEPLOYMENT_TARGET"}}
-    base = [compiler, "-arch", "x86_64", "-isysroot", sdk, "-mmacosx-version-min=10.11.6"]
+    minimum = "11.0" if ARM else "10.11.6"
+    base = [compiler, "-arch", ARCH, "-isysroot", sdk, "-mmacosx-version-min=" + minimum]
+    cxx = os.environ.get("CXX_HEADERS")
     resources = compiler.parents[1] / "lib/clang"
     roots = (sdk, resources.resolve(), (compiler.parents[1] / "include/c++").resolve())
 
+    if cxx:
+        roots += (Path(cxx).resolve(),)
     bindings = json.loads((TESTS / "imports.json").read_text())
+
+    if ARM:
+        bindings["bindings.mm"].remove("_select$1050")
+        bindings["bindings.mm"].append("_select")
 
     def compile_one(name, source, expected=None):
         language, standard = LANGUAGES[Path(name).suffix]
         lang = ["-x", language, "-std=" + standard]
         if language.endswith("++"):
             lang.append("-stdlib=libc++")
+            if cxx:
+                lang.extend(["-nostdinc++", "-isystem", str(Path(cxx).resolve())])
         if language.startswith("objective-"):
             lang.extend(["-fblocks", "-Werror=objc-method-access"])
         if name in bindings:
             lang.append("-O2")
         if name in extra:
-            lang.extend(["-DHAVE_UNISTD_H", "-O2"])
+            lang.extend(["-DHAVE_UNISTD_H", "-UTARGET_OS_MAC", "-O2"])
         command = [*base, *lang, "-c", "-", "-o", "test.o", "-MD", "-MF", "test.d",
                    "-Werror=implicit-function-declaration"]
         data = source.encode() if isinstance(source, str) else source
@@ -191,7 +207,7 @@ def main():
     verify_sources()
     with tempfile.TemporaryDirectory() as tmp:
         work = Path(tmp).resolve()
-        sdk = work / "MacOSX10.14.sdk"
+        sdk = work / ("MacOSX11.0.sdk" if ARM else "MacOSX10.14.sdk")
         for tree in ("usr", "System"):
             shutil.copytree(ROOT / tree, sdk / tree, symlinks=True)
         shutil.copyfile(ROOT / "SDKSettings.plist", sdk / "SDKSettings.plist")

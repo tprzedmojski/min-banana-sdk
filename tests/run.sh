@@ -3,6 +3,12 @@
 set -eu
 tests=$(cd "$(dirname "$0")" && pwd -P)
 sdk=$(dirname "$tests")
+export BANANA_ARCH=${ARCH:-x86_64}
+case "$BANANA_ARCH" in
+    x86_64) export BANANA_MIN_OS=10.14 BUILD=x86_64-apple-darwin18 ;;
+    arm64) export BANANA_MIN_OS=11.0 BUILD=aarch64-apple-darwin20 ;;
+    *) echo "Unsupported ARCH: $BANANA_ARCH" >&2; exit 2 ;;
+esac
 fetch=no
 mode=both
 while [ "$#" -gt 0 ]; do
@@ -14,7 +20,11 @@ while [ "$#" -gt 0 ]; do
     esac
     shift
 done
-if [ "$#" = 0 ]; then exec sh "$tests/link.sh" "${CLANG:-$(command -v clang)}"; fi
+if [ "$#" = 0 ]; then exec sh "$tests/link.sh" "${CLANG:-$(xcrun -f clang)}"; fi
+# SDL configure sets ARCH=macosx. Keep the CPU in a separate variable.
+unset ARCH
+# TinyCC overrides MACOSX_DEPLOYMENT_TARGET in its Makefile.
+export MACOSX_DEPLOYMENT_TARGET=$BANANA_MIN_OS
 : "${WORK:?Set WORK to a dedicated scratch directory}"
 mkdir -p "$WORK"
 work=$(cd "$WORK" && pwd -P)
@@ -24,9 +34,8 @@ cache=$(cd "$cache" && pwd -P)
 unset SDKROOT CPATH LIBRARY_PATH C_INCLUDE_PATH CPLUS_INCLUDE_PATH OBJC_INCLUDE_PATH PYTHONHOME PYTHONPATH
 export LC_ALL=C
 export GIT_CEILING_DIRECTORIES="$work"
-export MACOSX_DEPLOYMENT_TARGET=10.14
 export SDK="$sdk"
-export CLANG="${CLANG:-$(command -v clang)}"
+export CLANG="${CLANG:-$(xcrun -f clang)}"
 export JOBS="${JOBS:-6}"
 for project do
     case "$project" in
@@ -57,7 +66,7 @@ case " $* " in
         link=$(dirname "$0")/link
         if [ -x "$link/ld" ]; then set -- -B"$link" "$@"; fi ;;
 esac
-exec "$CLANG" -arch x86_64 -mmacosx-version-min=10.14 -isysroot "$SDK" "$@"
+exec "$CLANG" -arch "$BANANA_ARCH" -mmacosx-version-min="$BANANA_MIN_OS" -isysroot "$SDK" "$@"
 END
         chmod +x cc
     fi

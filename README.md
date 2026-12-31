@@ -1,30 +1,34 @@
 # min-banana-sdk
 
-A small, open-source SDK for building Intel Mac software that targets
-macOS 10.14 (Mojave).
+A small, open-source macOS SDK for Intel and Apple silicon. XCode not needed.
 
 Just enough to build some interesting programs like TinyCC, Python3 or Pygame.
 
 ## Using it
 
-You need to have Clang (but not XCode required). Clone the repository, and point Clang
-to the directory with `-isysroot`:
+Clone the repository and point Clang at it with `-isysroot`.
 
 ```sh
 git clone https://github.com/tprzedmojski/min-banana-sdk.git
 
 printf '%s\n' '#include <stdio.h>' 'int main(void) { puts("Hello, banana!"); }' > hello.c
 
-clang -target x86_64-apple-macos10.14 -isysroot "$PWD/min-banana-sdk" hello.c -o hello
+# Apple silicon (macOS 11)
+clang -target arm64-apple-macos11 -isysroot "$PWD/min-banana-sdk" hello.c -o hello
+
+# Or Intel (macOS 10.14)
+# clang -target x86_64-apple-macos10.14 -isysroot "$PWD/min-banana-sdk" hello.c -o hello
 
 ./hello
 ```
+
+Other compilers will probably also work (TinyCC is confirmed by the test suite).
 
 ## What is provided
 
 The SDK provides headers and necessary files for the linker to find macOS symbols.
 
-Currently we only support Intel executables, so on Apple sillicon you'll need Rosetta 2.
+On Apple silicon you only need Rosetta 2 if you want to run the Intel build.
 
 For C++ programs, use your compiler's libc++ headers.
 

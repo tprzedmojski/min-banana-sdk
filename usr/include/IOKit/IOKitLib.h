@@ -8,7 +8,12 @@
 #include <IOKit/IOReturn.h>
 typedef mach_port_t io_object_t, io_service_t, io_iterator_t, io_registry_entry_t;
 typedef char io_name_t[128], io_string_t[512];
+#if defined(__arm64__) || defined(__aarch64__)
+typedef unsigned IOOptionBits;
+typedef unsigned long long IOByteCount;
+#else
 typedef unsigned IOOptionBits, IOByteCount;
+#endif
 typedef struct IONotificationPort *IONotificationPortRef;
 typedef void (*IOServiceMatchingCallback)(void *, io_iterator_t);
 typedef void (*IOServiceInterestCallback)(void *, io_service_t, UInt32, void *);

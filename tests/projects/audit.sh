@@ -11,7 +11,10 @@ case "$1" in
     glfw) set -- triangle ;;
     *) exit 2 ;;
 esac
-otool -arch x86_64 -L "$@" > libraries.log
+for binary do
+    lipo "$binary" -verify_arch "$BANANA_ARCH" || exit 1
+done
+otool -arch "$BANANA_ARCH" -L "$@" > libraries.log
 grep -q '/usr/lib/libSystem.B.dylib' libraries.log
 awk -v prefix="$(dirname "$PWD")/" '
     /^[^[:space:]]/ {

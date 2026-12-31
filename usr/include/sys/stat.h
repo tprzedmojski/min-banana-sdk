@@ -1,4 +1,5 @@
 #pragma once
+#include <sys/cdefs.h>
 #include <sys/types.h>
 #include <time.h>
 struct stat {
@@ -31,9 +32,9 @@ extern "C" {
 int mkdir(const char *, mode_t);
 int chmod(const char *, mode_t) __asm("_chmod");
 int fchmod(int, mode_t) __asm("_fchmod");
-int stat(const char *, struct stat *) __asm("_stat$INODE64");
-int fstat(int, struct stat *) __asm("_fstat$INODE64");
-int lstat(const char *, struct stat *) __asm("_lstat$INODE64");
+int stat(const char *, struct stat *) __BANANA_INTEL_ALIAS("_stat$INODE64");
+int fstat(int, struct stat *) __BANANA_INTEL_ALIAS("_fstat$INODE64");
+int lstat(const char *, struct stat *) __BANANA_INTEL_ALIAS("_lstat$INODE64");
 mode_t umask(mode_t);
 int mkfifo(const char *, mode_t);
 #ifdef __cplusplus

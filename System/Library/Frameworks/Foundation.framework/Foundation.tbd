@@ -1,11 +1,11 @@
 --- !tapi-tbd-v3
-archs: [ x86_64 ]
+archs: [ x86_64, arm64 ]
 platform: macosx
 install-name: /System/Library/Frameworks/Foundation.framework/Versions/C/Foundation
 current-version: 1575.17
 compatibility-version: 300
 exports:
-  - archs: [ x86_64 ]
+  - archs: [ x86_64, arm64 ]
     re-exports: [
       '/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation',
       '/usr/lib/libobjc.A.dylib'
@@ -24,4 +24,6 @@ exports:
       '_NSMouseInRect',
       '_NSSelectorFromString'
     ]
+  - archs: [ arm64 ]
+    objc-classes: [ NSConstantDictionary, NSConstantArray, NSConstantDoubleNumber, NSConstantIntegerNumber ]
 ...

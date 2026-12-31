@@ -86,7 +86,7 @@ void pthread_testcancel(void) __asm("_pthread_testcancel");
 #endif
 #define PTHREAD_PROCESS_SHARED 1
 #define PTHREAD_PROCESS_PRIVATE 2
-#define PTHREAD_STACK_MIN 8192
+#include <limits.h>
 #ifdef __cplusplus
 extern "C"
 #endif
