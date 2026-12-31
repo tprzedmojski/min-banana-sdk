@@ -7,6 +7,10 @@ compatibility-version: 1
 exports:
   - archs: [ x86_64, arm64 ]
     symbols: [
+      '_CGLDisable',
+      '_CGLEnable',
+      '_CGLGetCurrentContext',
+      '_CGLIsEnabled',
       '_glAttachShader',
       '_glBegin',
       '_glClear',
