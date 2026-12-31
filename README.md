@@ -1,6 +1,6 @@
 # min-banana-sdk
 
-A small, open-source macOS SDK for Intel and Apple silicon. XCode not needed.
+A small, open-source macOS SDK for Intel and Apple silicon. Xcode not needed.
 
 Just enough to build some interesting programs like TinyCC, Python3 or Pygame.
 
@@ -39,7 +39,27 @@ Maybe?
 Surprisingly many things work. TinyCC (and self-hosting). Python3, Pygame, Lua, SQLite3,
 many common libraries.
 
-See [the test guide](tests/README.md) for what we've tried and how to repeat it.
+## Testing it
+
+From inside min-banana-sdk, run the whole test suite with
+
+```sh
+sh tests/all.sh
+```
+
+This downloads and builds quite a few things. Even TinyCC gets built twice.
+The second time it builds itself.
+
+Just want to check the headers and run a few small programs? This works offline.
+
+```sh
+sh tests/all.sh --quick
+```
+
+See [the test guide](tests/README.md) for what you'll need and how to
+run the tests one at a time.
+
+## Licence
 
 Our work is [CC0](LICENSE). Vendored headers retain their
 [licences](tests/sources.json).

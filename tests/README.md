@@ -5,14 +5,40 @@ compile Hello World and have it actually say hello?
 
 That's one of the tests.
 
-## Try it
+## Run everything
 
-Run these commands from the root of the repository. On Apple silicon we used
-the Clang that comes with the Command Line Tools.
+Run this from the root of the repository.
 
 ```sh
-export ARCH=arm64
-export CLANG="$(xcrun -f clang)"
+sh tests/all.sh
+```
+
+This checks the headers, builds and runs a few small programs and then
+tries all eight projects below. Cocoa opens a window, so run it from a
+Mac where you're logged in to the desktop.
+
+You'll need Python 3.9 or newer, Clang and libc++ headers. For the projects
+you'll also need make, Tcl, pkg-config and `ld64.lld` on your path.
+
+* **Apple silicon.** We used Clang from the Command Line Tools. If you have
+  Homebrew LLVM, `all.sh` picks up its libc++ headers automatically.
+* **Intel.** Set `CLANG` to the path to Clang from the Xcode 10.1 toolchain.
+
+## Just the quick tests
+
+```sh
+sh tests/all.sh --quick
+```
+
+Same header checks and small programs. No downloads or project builds.
+
+## Just TinyCC
+
+For individual projects, set these once in your shell.
+
+```sh
+export ARCH="$(uname -m)"
+export CLANG="${CLANG:-$(xcrun -f clang)}"
 export WORK="$(mktemp -d)"
 export CACHE="$HOME/.cache/min-banana-sdk"
 
@@ -28,8 +54,7 @@ The second compiler is still there if you want to play with it.
 "$WORK"/tinycc/tinycc-*/stage2 -v
 ```
 
-For Intel, set `ARCH=x86_64` and point `CLANG` at the compiler from the Xcode
-10.1 toolchain. Use a fresh `WORK` when switching architectures.
+Use a fresh `WORK` when switching architectures.
 
 ## What else works?
 
@@ -51,18 +76,39 @@ sh tests/run.sh --fetch cocoa glfw
 * **Cocoa** opens a window and closes it again. **GLFW** draws a triangle
   in a hidden OpenGL window and checks the pixels.
 
-Depending on the project you'll also need make, Tcl and pkg-config.
-Python and Pygame need `ld64.lld` on your path.
+Want to try more of the upstream tests? This also runs Lua's `all.lua`,
+SQLite's `veryquick.test`, Python's regression suite and Pygame's image,
+font and FreeType tests.
 
-To rebuild, set `export WORK="$(mktemp -d)"` again. You can drop `--fetch`
-once the sources are cached. To just rerun a test, keep the same directory
+```sh
+FULL=1 sh tests/all.sh
+```
+
+## Running them again
+
+`all.sh` prints the directory it builds the projects in. To reuse those
+builds, set `WORK` to that directory and `ARCH` as above.
+
+To rebuild individual projects, set `export WORK="$(mktemp -d)"` again. You can drop `--fetch`
+once the sources are cached in `CACHE`. To just rerun a test, keep the same directory
 and use e.g. `sh tests/run.sh --run-only tinycc`.
 
-## I changed a header. Do I have to build Python?
+## Settings
 
-No. Try these two first. They work offline. If your compiler doesn't ship
-libc++ headers, point `CXX_HEADERS` at them. On Apple silicon we used
-`export CXX_HEADERS="$(brew --prefix llvm)/include/c++/v1"` with Homebrew LLVM.
+| Variable | Default in `all.sh` | What it's for |
+| --- | --- | --- |
+| `ARCH` | `uname -m` | `arm64` or `x86_64` |
+| `CLANG` | `xcrun -f clang` | Path to the compiler |
+| `CXX_HEADERS` | Homebrew LLVM on Apple silicon if installed, otherwise the compiler's own | Directory containing libc++ headers |
+| `WORK` | A new temporary directory | Project builds |
+| `CACHE` | `$HOME/.cache/min-banana-sdk` | Downloaded archives |
+| `JOBS` | 6 | Parallel build jobs |
+
+If you run the scripts below directly, they default to Intel. Set `ARCH`
+first. For Homebrew LLVM you can use
+`export CXX_HEADERS="$(brew --prefix llvm)/include/c++/v1"`.
+
+## What does --quick run?
 
 ```sh
 python3 tests/portable.py --headers "$CLANG"
@@ -70,10 +116,13 @@ sh tests/run.sh
 ```
 
 The first compiles the examples in this directory and checks each header
-on its own. It needs Python 3.9 or newer. To add a test, put a small C,
-C++, Objective-C or Objective-C++ file here. You don't even need a `main`.
+on its own. The second builds and runs small programs in C, C++ and Objective-C.
 
-The second builds and runs small programs in C, C++ and Objective-C.
+To add a test, put a small C, C++, Objective-C or Objective-C++ file here.
+You don't even need a `main`.
+
+## Comparing with Mojave
+
 For Intel, you can compare the binaries byte for byte with Apple's Mojave SDK.
 Use the revision with libSystem 1252.250.1. Other revisions leave a different
 version number in the executable.
