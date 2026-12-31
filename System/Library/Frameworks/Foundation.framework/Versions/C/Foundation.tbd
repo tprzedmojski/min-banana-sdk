@@ -1,0 +1,27 @@
+--- !tapi-tbd-v3
+archs: [ x86_64 ]
+platform: macosx
+install-name: /System/Library/Frameworks/Foundation.framework/Versions/C/Foundation
+current-version: 1575.17
+compatibility-version: 300
+exports:
+  - archs: [ x86_64 ]
+    re-exports: [
+      '/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation',
+      '/usr/lib/libobjc.A.dylib'
+    ]
+    objc-classes: [
+      'NSAttributedString',
+      'NSBundle',
+      'NSMutableAttributedString',
+      'NSNotificationCenter',
+      'NSNumber',
+      'NSString',
+      'NSThread'
+    ]
+    symbols: [
+      '_NSLog',
+      '_NSMouseInRect',
+      '_NSSelectorFromString'
+    ]
+...

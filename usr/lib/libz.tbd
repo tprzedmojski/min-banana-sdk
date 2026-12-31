@@ -1,0 +1,19 @@
+--- !tapi-tbd-v3
+archs: [ x86_64 ]
+platform: macosx
+install-name: /usr/lib/libz.1.dylib
+current-version: 1.2.11
+compatibility-version: 1
+exports:
+  - archs: [ x86_64 ]
+    symbols: [
+      '_crc32',
+      '_deflate',
+      '_deflateBound',
+      '_deflateEnd',
+      '_deflateInit2_',
+      '_inflate',
+      '_inflateEnd',
+      '_inflateInit2_'
+    ]
+...

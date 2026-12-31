@@ -1,0 +1,33 @@
+--- !tapi-tbd-v3
+archs: [ x86_64 ]
+platform: macosx
+install-name: /System/Library/Frameworks/IOKit.framework/Versions/A/IOKit
+current-version: 275
+compatibility-version: 1
+exports:
+  - archs: [ x86_64 ]
+    symbols: [
+      '_IODisplayCreateInfoDictionary',
+      '_IOHIDDeviceCopyMatchingElements',
+      '_IOHIDDeviceGetProperty',
+      '_IOHIDDeviceGetValue',
+      '_IOHIDElementGetLogicalMax',
+      '_IOHIDElementGetLogicalMin',
+      '_IOHIDElementGetType',
+      '_IOHIDElementGetTypeID',
+      '_IOHIDElementGetUsage',
+      '_IOHIDElementGetUsagePage',
+      '_IOHIDManagerCreate',
+      '_IOHIDManagerOpen',
+      '_IOHIDManagerRegisterDeviceMatchingCallback',
+      '_IOHIDManagerRegisterDeviceRemovalCallback',
+      '_IOHIDManagerScheduleWithRunLoop',
+      '_IOHIDManagerSetDeviceMatchingMultiple',
+      '_IOHIDValueGetIntegerValue',
+      '_IOIteratorNext',
+      '_IOObjectRelease',
+      '_IORegistryEntryCreateCFProperty',
+      '_IOServiceGetMatchingServices',
+      '_IOServiceMatching'
+    ]
+...

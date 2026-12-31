@@ -1,0 +1,28 @@
+--- !tapi-tbd-v3
+archs: [ x86_64 ]
+platform: macosx
+install-name: /System/Library/Frameworks/OpenGL.framework/Versions/A/OpenGL
+current-version: 1
+compatibility-version: 1
+exports:
+  - archs: [ x86_64 ]
+    symbols: [
+      '_glAttachShader',
+      '_glBegin',
+      '_glClear',
+      '_glClearColor',
+      '_glCompileShader',
+      '_glCreateProgram',
+      '_glCreateShader',
+      '_glEnd',
+      '_glGetError',
+      '_glGetProgramiv',
+      '_glGetShaderiv',
+      '_glLinkProgram',
+      '_glReadPixels',
+      '_glShaderSource',
+      '_glUseProgram',
+      '_glVertex2f',
+      '_glViewport'
+    ]
+...

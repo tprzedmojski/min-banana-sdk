@@ -1,0 +1,28 @@
+{
+  "bindings.mm": [
+    "_OBJC_EHTYPE_$_NSException",
+    "__DefaultRuneLocale",
+    "__ZNSt3__17codecvtIcc11__mbstate_tE2idE",
+    "____mb_cur_max",
+    "___maskrune",
+    "___tolower",
+    "___toupper",
+    "_realpath$DARWIN_EXTSN",
+    "_select$1050"
+  ],
+  "locale.c": [
+    "___mb_cur_max"
+  ],
+  "fortify.c": [
+    "___memcpy_chk",
+    "___strcpy_chk",
+    "___snprintf_chk"
+  ],
+  "darwin.c": [
+    "_kCFAllocatorDefault",
+    "_kCFAllocatorSystemDefault",
+    "_OSAtomicAdd32Barrier",
+    "_pthread_setcanceltype",
+    "_gethostuuid"
+  ]
+}

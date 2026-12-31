@@ -1,0 +1,58 @@
+--- !tapi-tbd-v3
+archs: [ x86_64 ]
+platform: macosx
+install-name: /System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation
+current-version: 1575.17
+compatibility-version: 150
+exports:
+  - archs: [ x86_64 ]
+    objc-classes: [
+      'NSArray',
+      'NSDate',
+      'NSDictionary',
+      'NSURL',
+      'NSUserDefaults'
+    ]
+    symbols: [
+      '_CFArrayAppendValue',
+      '_CFArrayCreateMutable',
+      '_CFArrayGetCount',
+      '_CFArrayGetValueAtIndex',
+      '_CFArraySortValues',
+      '_CFBundleCopyPrivateFrameworksURL',
+      '_CFBundleCopyResourcesDirectoryURL',
+      '_CFBundleGetBundleWithIdentifier',
+      '_CFBundleGetDataPointerForName',
+      '_CFBundleGetFunctionPointerForName',
+      '_CFBundleGetMainBundle',
+      '_CFDictionaryCreateMutable',
+      '_CFDictionaryGetValue',
+      '_CFDictionaryGetValueIfPresent',
+      '_CFDictionarySetValue',
+      '_CFGetTypeID',
+      '_CFNumberCreate',
+      '_CFNumberGetValue',
+      '_CFRelease',
+      '_CFRunLoopGetMain',
+      '_CFRunLoopRunInMode',
+      '_CFStringCompare',
+      '_CFStringCreateWithCString',
+      '_CFStringCreateWithCharactersNoCopy',
+      '_CFStringGetCString',
+      '_CFStringGetCStringPtr',
+      '_CFStringGetLength',
+      '_CFStringGetMaximumSizeForEncoding',
+      '_CFURLCopyLastPathComponent',
+      '_CFURLCreateCopyAppendingPathComponent',
+      '_CFURLCreateWithBytes',
+      '_CFURLGetFileSystemRepresentation',
+      '_NSDefaultRunLoopMode',
+      '___CFConstantStringClassReference',
+      '_kCFAllocatorDefault',
+      '_kCFAllocatorNull',
+      '_kCFRunLoopDefaultMode',
+      '_kCFTypeArrayCallBacks',
+      '_kCFTypeDictionaryKeyCallBacks',
+      '_kCFTypeDictionaryValueCallBacks'
+    ]
+...

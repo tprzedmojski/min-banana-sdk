@@ -1,0 +1,39 @@
+--- !tapi-tbd-v3
+archs: [ x86_64 ]
+platform: macosx
+install-name: /System/Library/Frameworks/CoreGraphics.framework/Versions/A/CoreGraphics
+current-version: 1265.9
+compatibility-version: 64
+exports:
+  - archs: [ x86_64 ]
+    symbols: [
+      '_CGAcquireDisplayFadeReservation',
+      '_CGAssociateMouseAndMouseCursorPosition',
+      '_CGDisplayBounds',
+      '_CGDisplayCopyAllDisplayModes',
+      '_CGDisplayCopyDisplayMode',
+      '_CGDisplayFade',
+      '_CGDisplayGammaTableCapacity',
+      '_CGDisplayIsAsleep',
+      '_CGDisplayModeGetHeight',
+      '_CGDisplayModeGetIOFlags',
+      '_CGDisplayModeGetRefreshRate',
+      '_CGDisplayModeGetWidth',
+      '_CGDisplayModeRelease',
+      '_CGDisplayModelNumber',
+      '_CGDisplayMoveCursorToPoint',
+      '_CGDisplayScreenSize',
+      '_CGDisplaySetDisplayMode',
+      '_CGDisplayUnitNumber',
+      '_CGDisplayVendorNumber',
+      '_CGEventSourceCreate',
+      '_CGEventSourceSetLocalEventsSuppressionInterval',
+      '_CGGetDisplayTransferByTable',
+      '_CGGetOnlineDisplayList',
+      '_CGMainDisplayID',
+      '_CGOpenGLDisplayMaskToDisplayID',
+      '_CGReleaseDisplayFadeReservation',
+      '_CGSetDisplayTransferByTable',
+      '_CGWarpMouseCursorPosition'
+    ]
+...

@@ -1,0 +1,28 @@
+[
+  {
+    "name": "zlib 1.2.11",
+    "url": "https://zlib.net/fossils/zlib-1.2.11.tar.gz",
+    "archive_sha256": "c3e5e9fdd5004dcb542feda5ee4f0ff0744628baf8ed2dd5d66f8ca1197cb1a1",
+    "license": "Zlib, notice in zlib.h covers both files",
+    "changes": "None",
+    "sha256": {
+      "usr/include/zlib.h": "4ddc82b4af931ab55f44d977bde81bfbc4151b5dcdccc03142831a301b5ec3c8",
+      "usr/include/zconf.h": "9c0087f31cd45fe4bfa0ca79b51df2c69d67c44f2fbb2223d7cf9ab8d971c360"
+    }
+  },
+  {
+    "name": "SDL 2.0.9 desktop OpenGL",
+    "url": "https://github.com/libsdl-org/SDL/tree/release-2.0.9/include",
+    "input": "src/vendor/sdl/SDL2-2.0.9/include",
+    "license": "SDL zlib and Mesa MIT notices in SDL_opengl.h, Khronos permission notice in SDL_opengl_glext.h",
+    "changes": "Replaced the SDL_config.h include with a desktop-only change notice and removed trailing whitespace on the GLAPIENTRY line. Extension header unchanged.",
+    "sha256": {
+      "usr/include/OpenGL/vendor/SDL_opengl.h": "4b261e2dfa73a5d46e16b0372692bab8ca76f59aa3877298791d6c830096e107",
+      "usr/include/OpenGL/vendor/SDL_opengl_glext.h": "2142c12ff9beac17375103eabbaf30e850ccfcc75ae7ca326c59e5ca7dce9231"
+    },
+    "input_sha256": {
+      "SDL_opengl.h": "75accae800bc04e6575bd9bdefad6ab2ea2a7b7789a333c86d27356046375151",
+      "SDL_opengl_glext.h": "2142c12ff9beac17375103eabbaf30e850ccfcc75ae7ca326c59e5ca7dce9231"
+    }
+  }
+]
